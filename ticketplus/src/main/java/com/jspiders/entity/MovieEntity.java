@@ -1,0 +1,88 @@
+package com.jspiders.entity;
+
+import com.jspiders.enums.MovieStatus;
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "movie")
+public class MovieEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @Column(name = "title",nullable = false)
+    private String title;
+
+    @Column(name="language",nullable = false)
+    private String language;
+
+    @Column(name = "duration",nullable = false)
+    private int duration;
+
+    @Column(name="certification",nullable = false)
+    private String certification;
+
+    @Enumerated(EnumType.STRING)
+    private MovieStatus status;
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getLanguage() {
+        return language;
+    }
+
+    public void setLanguage(String language) {
+        this.language = language;
+    }
+
+    public int getDuration() {
+        return duration;
+    }
+
+    public void setDuration(int duration) {
+        this.duration = duration;
+    }
+
+    public String getCertification() {
+        return certification;
+    }
+
+    public void setCertification(String certification) {
+        this.certification = certification;
+    }
+
+    public MovieStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(MovieStatus status) {
+        this.status = status;
+    }
+
+    @Override
+    public String toString() {
+        return "MovieEntity{" +
+                "id=" + id +
+                ", title='" + title + '\'' +
+                ", language='" + language + '\'' +
+                ", duration=" + duration +
+                ", certification='" + certification + '\'' +
+                ", status=" + status +
+                '}';
+    }
+}
